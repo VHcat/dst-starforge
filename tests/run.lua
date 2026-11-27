@@ -11,6 +11,7 @@ local suites = {
     "items_i18n",
     "forge_gem_i18n",
     "forge_ui_pages",
+    "launcher",
     "i18n",
     "gems",
     "stars",

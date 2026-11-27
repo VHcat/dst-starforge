@@ -43,6 +43,7 @@ t.test("main UI dictionaries keep Chinese and English keys aligned", function()
     local zh = dofile("scripts/enums/hh_language.lua")
     TUNING = nil
     local en = dofile("scripts/enums/hh_language_en.lua")
+    assert(zh.ui.launcher_label == "星砧" and en.ui.launcher_label == "Starforge")
     assert(zh.help_ui.open_hint == "mod帮助\n右键拖拽位置")
     assert(zh.help_ui.log_ps == "PS:默认只展示前100条日志(当前世界)")
     for _, section in ipairs({"ui","forge","equip_ui","hover_config","help_ui","log","gem"}) do
@@ -72,7 +73,7 @@ t.test("world log templates preserve all placeholder names", function()
 end)
 t.test("modinfo follows the game's locale without changing option values", function()
     local function loadInfo(language)
-        local env = {locale=language,ipairs=ipairs}
+        local env = {locale=language}
         local chunk = assert(loadfile("modinfo.lua"))
         setfenv(chunk,env)
         chunk()

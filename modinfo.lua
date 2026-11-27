@@ -9,7 +9,7 @@ description = [[
 兼容性说明：本模组与原模组不兼容，不能同时启用。使用星砧前，请先关闭原模组。
 ]]  --mod描述
 author = "宇宙超级霹雳闪电大煎蛋（原作者）" --作者
-version = "0.2.0" --星砧改版版本，基于原模组 v3.21
+version = "0.2.1-rc.1" --星砧改版版本，基于原模组 v3.21
 
 forumthread = ""
 
@@ -323,10 +323,13 @@ Starforge is incompatible with the original mod. Disable the original mod before
         ["每日卷轴/洗蕴石掉落上限"] = "Daily scroll / cleansing stone drop limit",
         ["每日极品附魔石掉落上限"] = "Daily rare enchantment stone drop limit",
     }
-    for _, option in ipairs(configuration_options) do
+    for i = 1, #configuration_options do
+        local option = configuration_options[i]
         option.label = translations[option.label] or option.label
         option.hover = translations[option.hover] or option.hover
-        for _, choice in ipairs(option.options or {}) do
+        local choices = option.options or {}
+        for j = 1, #choices do
+            local choice = choices[j]
             choice.description = translations[choice.description] or choice.description
             choice.hover = translations[choice.hover] or choice.hover
             if option.name == "key_config" then
