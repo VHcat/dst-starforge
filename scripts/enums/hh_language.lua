@@ -17,7 +17,7 @@ local HH_LANGUAGE = {
     },
     hover_config = {
         open_hint = "信息面板配置\n右键拖拽位置",
-        open_label = "面版配置",
+        open_label = "面板设置",
         background = "面板配置\n背景颜色",
         opacity = "透明度",
         decrease = "减",
