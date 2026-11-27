@@ -1,0 +1,8 @@
+<Atlas>
+  <Texture filename="hh_enchantment_stones.tex" />
+  <Elements>
+    <Element name="hh_effect_stone.tex" u1="0.0" u2="0.25" v1="0" v2="1" />
+    <Element name="hh_effect_stone_rare.tex" u1="0.25" u2="0.5" v1="0" v2="1" />
+    <Element name="hh_effect_stone_set.tex" u1="0.5" u2="0.75" v1="0" v2="1" />
+  </Elements>
+</Atlas>
