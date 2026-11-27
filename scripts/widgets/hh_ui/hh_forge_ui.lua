@@ -7,6 +7,7 @@ local ImageButton = require("widgets/imagebutton")
 local TrueScrollArea = require("widgets/truescrollarea")
 local HH_UTILS = require("utils/hh_utils")
 local HH_CONFIG = require("enums/hh_enchant")
+local StoneStyle = require("utils/hh_stone_style")
 local HH_EQUIP_BUFF_LIST = HH_CONFIG["HH_EQUIP_BUFF_LIST"]
 local HH_SUIT_RECIPE_LIST = HH_CONFIG["HH_SUIT_RECIPE"]
 local HH_SUIT_LIST_CONFIG = HH_CONFIG["HH_SUIT_LIST"]
@@ -383,9 +384,10 @@ function HH_UI:CreateSuitConfigUi()
             local effect_small_name = v["small_name"] or HH_UTILS:GetLanguageByKey("forge", "undefined")
             local effect_id = v["id"]
             local effect_recipe = v["recipe"] or {}
+            local style = StoneStyle.ForEffect(HH_EQUIP_BUFF_LIST[effect_id])
             sub_root["hh_image_" .. i] = HH_UTILS:HHCreateImageUi(sub_root, "images/hh_icon/hh_status.xml", "hh_status.tex", Vector3(0, 0, 1), image_size, image_size, { 0, 0, 0, 0.5 })
-            sub_root["hh_image_" .. i]["stone_image"] = HH_UTILS:HHCreateImageUi(sub_root["hh_image_" .. i], "images/hh_icon/hh_items.xml", "hh_effect_stone.tex", Vector3(0, 0, 1), image_size * 0.9, image_size * 0.9)
-            sub_root["hh_image_" .. i]["hh_client_text"] = HH_UTILS:HHCreateTextUi(sub_root["hh_image_" .. i], Vector3(0, 0, 1), tostring(effect_small_name), nil, image_size / 2, true)
+            sub_root["hh_image_" .. i]["stone_image"] = HH_UTILS:HHCreateImageUi(sub_root["hh_image_" .. i], style.atlas, style.image .. ".tex", Vector3(0, 0, 1), image_size * 0.9, image_size * 0.9)
+            sub_root["hh_image_" .. i]["hh_client_text"] = HH_UTILS:CreateStoneLabel(sub_root["hh_image_" .. i], effect_small_name, image_size)
             sub_root["hh_image_" .. i]:SetPosition(start_x + image_size / 2, start_y - image_size / 2, 1)
             start_y = start_y - image_size - 10
             if HH_UTILS:IsHHType(effect_recipe, "table") then
@@ -568,11 +570,12 @@ function HH_UI:CreateSuitStone()
         if v and HH_EQUIP_BUFF_LIST[i] then
             local effect_id = i
             local effect_config = HH_EQUIP_BUFF_LIST[i]
+            local style = StoneStyle.ForEffect(effect_config)
             local effect_name = HH_UTILS:GetAffixText(effect_id, "name", effect_config["name"] or HH_UTILS:GetLanguageByKey("forge", "read_failed"))
             local effect_small_name = HH_UTILS:GetAffixText(effect_id, "short", effect_config["client_text"] or HH_UTILS:GetLanguageByKey("forge", "empty"))
             sub_root["hh_image_" .. i] = HH_UTILS:HHCreateImageUi(sub_root, "images/hh_icon/hh_status.xml", "hh_status.tex", Vector3(0, 0, 1), image_size, image_size, { 0, 0, 0, 0.5 })
-            sub_root["hh_image_" .. i]["stone_image"] = HH_UTILS:HHCreateImageUi(sub_root["hh_image_" .. i], "images/hh_icon/hh_items.xml", "hh_effect_stone.tex", Vector3(0, 0, 1), image_size * 0.9, image_size * 0.9)
-            sub_root["hh_image_" .. i]["hh_client_text"] = HH_UTILS:HHCreateTextUi(sub_root["hh_image_" .. i], Vector3(0, 0, 1), tostring(effect_small_name), nil, image_size / 2, true)
+            sub_root["hh_image_" .. i]["stone_image"] = HH_UTILS:HHCreateImageUi(sub_root["hh_image_" .. i], style.atlas, style.image .. ".tex", Vector3(0, 0, 1), image_size * 0.9, image_size * 0.9)
+            sub_root["hh_image_" .. i]["hh_client_text"] = HH_UTILS:CreateStoneLabel(sub_root["hh_image_" .. i], effect_small_name, image_size)
 
             sub_root["hh_image_" .. i]["hh_btn"] = HH_UTILS:HHCreateBtnUi(sub_root["hh_image_" .. i], "images/ui.xml", "button_large.tex", Vector3(image_size / 2 + 50, 0, 1), 0.3, 0.3)
             sub_root["hh_image_" .. i]["hh_btn"]:SetOnClick(function()

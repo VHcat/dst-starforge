@@ -487,10 +487,7 @@ local function fuck_item(self)
             local effect_config = HH_EQUIP_BUFF_LIST[client_effect_hh]
             if effect_config["client_text"] then
                 local effect_str = effect_config["client_text"]
-                self["hh_effect_text"] = HH_UTILS:HHCreateTextUi(self, Vector3(0, 0, 1), tostring(effect_str), { 1, 1, 1, 1 }, 40, true)
-                local hh_effect_text_size_x, hh_effect_text_size_y = self["hh_effect_text"]:GetRegionSize()
-                self["hh_effect_text"]:SetPosition(-32 + hh_effect_text_size_x / 2, -32 + hh_effect_text_size_y / 2, 0)
-                self["hh_effect_text"]:SetClickable(false)
+                self["hh_effect_text"] = HH_UTILS:CreateStoneLabel(self, effect_str, 64)
             end
             local image_color = { 128 / 255, 138 / 255, 135 / 255, 1 }
             if effect_config["client_color"] then

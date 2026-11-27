@@ -1,12 +1,11 @@
 --提供了一个可以新增词条的接口-仅限于新增词条 未开放人物属性部分 具体逻辑需要自己补充
---案例-自己随便找个mod模板加就行 优先级改为负数或写在GLOBAL["ModManager"]["RegisterPrefabs"]中
-if not AddSpecialEquipEffect then
-    return
-end
+--将示例放入自己模组的 modmain.lua，使用 AddGamePostInit 等待两个模组加载。
 --非必填的都可以置空 但需要注意key之间的关联关系
-AddSpecialEquipEffect("test_effect", {--id唯一 不要重复
+local example_effect = {
     name = "词条名字", --必填
     client_text = "新\n词条", --这边是物品栏图标上的文字 一般三个字即可  必填
+    --stone_style = "rare", --可选：common / rare / set，或 {atlas="images/inventoryimages/mymod_seal.xml", image="mymod_seal"}
+    --自定义符印换色、图集制作与注册见 art/enchantment-stones/README.md
     desc = "词条描述", -- 必填
     check_desc = "无", --扩展描述-可自定义显示(例如描述词条前置条件) 必填
     --ui_from_desc = "附魔石来源", --扩展描述-用于帮助里面展示附魔石来源 非必填
@@ -38,7 +37,11 @@ AddSpecialEquipEffect("test_effect", {--id唯一 不要重复
     -- 非必填
     un_equip_fn = function(inst, owner, value)
     end,
-})
+}
+AddGamePostInit(function()
+    local register = GLOBAL.rawget(GLOBAL, "AddSpecialEquipEffect")
+    if register then register("test_effect", example_effect) end --替换成带模组前缀的唯一 ID
+end)
 --注意点
 --如果value_range定义了值 desc->格式需要为 某某某属性%s某某某
 --原因 词条描述进行的操作是string.format(desc,属性值) 如果看不懂去学一下lua的基本语法

@@ -779,7 +779,7 @@ end
 TUNING["HH_OVO_CONFIG"] = {
     ["UI_IMAGE"] = {
         ["default"] = { "images/hh_icon/hh_log.xml", "default.tex" },
-        ["effect_stone"] = { "images/hh_icon/hh_items.xml", "hh_effect_stone.tex" },
+        ["effect_stone"] = { require("utils/hh_stone_style").atlas, "hh_effect_stone.tex" },
         ["effect_tally"] = { "images/hh_icon/hh_items.xml", "hh_effect_tally.tex" },
         ["remove_stone"] = { "images/hh_icon/hh_items.xml", "hh_remove_stone.tex" },
         ["effect_gem"] = { "images/hh_icon/hh_items.xml", "hh_gem.tex" },

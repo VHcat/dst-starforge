@@ -1,4 +1,5 @@
 local HH_UTILS = require("utils/hh_utils")
+local StoneStyle = require("utils/hh_stone_style")
 
 local hh_skin_stone_heart_xml = "images/hh_icon/hh_skin_stone.xml"
 local hh_skin_cat_box_xml = "images/hh_icon/hh_skin_cat_box.xml"
@@ -122,12 +123,12 @@ local HH_SKIN = {
         {
             ["skin_id"] = "hh_effect_stone",
             ["skin_name"] = "经典",
-            ["xml"] = "images/hh_icon/hh_items.xml", ["tex"] = "hh_effect_stone.tex",
+            ["xml"] = StoneStyle.atlas, ["tex"] = "hh_effect_stone.tex",
             ["skin_client"] = function(inst, skin_id)
             end,
             ["skin_server"] = function(inst, skin_id)
-                inst["AnimState"]:OverrideSymbol("hh_remove_stone", "hh_items", "hh_effect_stone")
-                changeSkinImageAndXml(inst, skin_id, hh_items_xml)
+                inst.g_item_skin = skin_id
+                inst:HH_Update_Server()
                 addPainterName(inst, nil)
             end,
         },

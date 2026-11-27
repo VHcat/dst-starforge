@@ -222,6 +222,15 @@ function HH_UTILS:HHCreateTextUi(father, pos, str, color, scale, is_left)
     return hh_text
 end
 
+function HH_UTILS:CreateStoneLabel(parent, text, slot_size)
+    local label = self:HHCreateTextUi(parent, Vector3(0, 0, 0), tostring(text),
+        nil, math.floor(slot_size * 0.32), true)
+    local width, height = label:GetRegionSize()
+    label:SetPosition((width - slot_size) / 2 + 2, (height - slot_size) / 2 + 2, 0)
+    label:SetClickable(false)
+    return label
+end
+
 function HH_UTILS:HHKillChild(self, key)
     if self and self[key] then
         self[key]:Kill()

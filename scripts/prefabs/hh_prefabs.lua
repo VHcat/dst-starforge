@@ -1,6 +1,7 @@
 local HH_UTILS = require("utils/hh_utils")
 local HH_I18N = require("utils/hh_i18n")
 local HH_CONFIG = require("enums/hh_enchant")
+local StoneStyle = require("utils/hh_stone_style")
 local HH_EQUIP_BUFF_LIST = HH_CONFIG["HH_EQUIP_BUFF_LIST"]
 
 local function OnItemGet(inst, data)
@@ -135,6 +136,18 @@ end
 ---服务端同步文本
 ---
 local function HH_Update_Server(inst)
+    local effect = HH_EQUIP_BUFF_LIST[inst.hh_effect]
+    -- Third-party GamePostInit callbacks can register after an old world has loaded.
+    if inst.hh_effect and not effect and not inst.hh_wait_for_effect then
+        inst.hh_wait_for_effect = function(_, id)
+            if id == inst.hh_effect then inst:HH_Update_Server() end
+        end
+        inst:ListenForEvent("hh_stone_effect_registered", inst.hh_wait_for_effect, TheWorld)
+    elseif effect and inst.hh_wait_for_effect then
+        inst:RemoveEventCallback("hh_stone_effect_registered", inst.hh_wait_for_effect, TheWorld)
+        inst.hh_wait_for_effect = nil
+    end
+    StoneStyle.Apply(inst, effect)
     if inst and inst["hh_effect"] and HH_EQUIP_BUFF_LIST[inst["hh_effect"]] and inst["hh_child_str"] then
         if HH_EQUIP_BUFF_LIST[inst["hh_effect"]]["is_suit"] then
             inst:AddTag("hh_suit_stone")--加上炫彩特效
@@ -163,7 +176,9 @@ local function makeItems(name, file_name, tag_name)
         inst["AnimState"]:SetBank("hh_items")
         inst["AnimState"]:SetBuild("hh_items")
         inst["AnimState"]:PlayAnimation("idle")
-        if file_name then
+        if name == "hh_effect_stone" then
+            inst.AnimState:OverrideSymbol("hh_remove_stone", StoneStyle.build, name)
+        elseif file_name then
             inst["AnimState"]:OverrideSymbol("hh_remove_stone", "hh_items", file_name)
         end
 
@@ -181,7 +196,7 @@ local function makeItems(name, file_name, tag_name)
         inst:AddComponent("inspectable")
         inst:AddComponent("inventoryitem")
         inst["components"]["inventoryitem"]["imagename"] = name
-        inst["components"]["inventoryitem"]["atlasname"] = "images/hh_icon/hh_items.xml"
+        inst["components"]["inventoryitem"]["atlasname"] = name == "hh_effect_stone" and StoneStyle.atlas or "images/hh_icon/hh_items.xml"
         if name == "hh_effect_tally" or name == "hh_remove_stone" then
             inst:AddComponent("stackable")
             inst["components"]["stackable"]["maxsize"] = TUNING["STACK_SIZE_SMALLITEM"]
@@ -207,7 +222,13 @@ local function makeItems(name, file_name, tag_name)
 
         return inst
     end
-    RegisterInventoryItemAtlas("images/hh_icon/hh_items.xml", name .. ".tex")
+    if name == "hh_effect_stone" then
+        for _, style in pairs(StoneStyle.presets) do
+            RegisterInventoryItemAtlas(style.atlas, style.image .. ".tex")
+        end
+    else
+        RegisterInventoryItemAtlas("images/hh_icon/hh_items.xml", name .. ".tex")
+    end
     return Prefab(name, fn, assets)
 end
 local color_config = {

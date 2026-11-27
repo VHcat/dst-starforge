@@ -1,4 +1,5 @@
 local HH_UTILS = require("utils/hh_utils")
+local StoneStyle = require("utils/hh_stone_style")
 local HH_LIST = require("enums/hh_prefab_list")
 local HH_EQUIPS = HH_LIST["equip"]
 local HH_ORGANISM = HH_LIST["organism"]
@@ -419,7 +420,6 @@ local mini_sign_liat = {
     ["hh_cat_box"] = base_xml,
     ["hh_duck_box"] = base_xml,
     ["hh_treasure_tally"] = base_xml,
-    ["hh_effect_stone"] = base_xml,
     ["hh_effect_tally"] = base_xml,
     ["hh_remove_stone"] = base_xml,
     ["hh_essence"] = base_xml,
@@ -429,6 +429,9 @@ local mini_sign_liat = {
     ["hh_job_card"] = "images/hh_icon/hh_job_item.xml",
     ["hh_cat_staff"] = "images/hh_icon/hh_cat_staff.xml",
 }
+for _, style in pairs(StoneStyle.presets) do
+    mini_sign_liat[style.image] = style.atlas
+end
 for i, v in pairs(HH_ALL_PREFABS) do
     if HH_UTILS:IsHHType(v, "table") and HH_UTILS:IsHHType(v["xml"], "string") then
         mini_sign_liat[i] = v["xml"]
@@ -484,7 +487,17 @@ local function AddSpecialEquipEffectFn(effect_id, data)
         return
     end
     local effect_name = data["name"] or "词条前缀"
+    local style, style_error = StoneStyle.Parse(data.stone_style)
+    if style_error then
+        print(effect_id .. ": " .. style_error)
+        return false, style_error
+    end
+    if style and style.atlas ~= StoneStyle.atlas then
+        RegisterInventoryItemAtlas(style.atlas, style.image .. ".tex")
+        mini_sign_liat[style.image] = style.atlas
+    end
     HH_EQUIP_EFFECT[effect_id] = {
+        stone_style = style,
         ["id"] = start_id,
         ["name"] = effect_name,
         ["client_text"] = data["client_text"] or "新\n词条",
@@ -517,6 +530,7 @@ local function AddSpecialEquipEffectFn(effect_id, data)
     }
     print(string["format"]("======>调用新增词条接口成功 词条id:%s 词条名字:%s<======", tostring(effect_id), tostring(effect_name)))
     start_id = start_id + 1
+    if TheWorld then TheWorld:PushEvent("hh_stone_effect_registered", effect_id) end
 end
 GLOBAL["AddSpecialEquipEffect"] = AddSpecialEquipEffectFn
 

@@ -16,6 +16,7 @@ local suites = {
     "gems",
     "stars",
     "skins",
+    "stone_style",
     "skin_names_i18n",
     "logs",
     "log_i18n",

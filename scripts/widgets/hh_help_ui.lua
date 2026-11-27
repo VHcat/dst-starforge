@@ -6,6 +6,7 @@ local ImageButton = require("widgets/imagebutton")
 local TextButton = require("widgets/textbutton")
 local HH_UTILS = require("utils/hh_utils")
 local HH_I18N = require("utils/hh_i18n")
+local StoneStyle = require("utils/hh_stone_style")
 local HH_LOG_I18N = require("utils/hh_log_i18n")
 local main_xml, main_tex = "images/global.xml", "square.tex"
 local TrueScrollArea = require("widgets/truescrollarea")
@@ -145,6 +146,7 @@ local function GetAllEquipBuff()
                     buff_config["check_desc"] or HH_UTILS:GetLanguageByKey("affix_ui", "none"))
                 table["insert"](hh_table, {
                     ["name"] = buff_name,
+                    stone_style = StoneStyle.ForEffect(buff_config),
                     ["small_name"] = buff_small_name,
                     ["desc"] = buff_desc,
                     ["color"] = buff_color,
@@ -379,8 +381,8 @@ function HH_HELP:CreateEffectUi()
         end
         sub_root["hh_image_" .. i] = HH_UTILS:HHCreateImageUi(sub_root, "images/hh_icon/hh_status.xml", "hh_status.tex", Vector3(0, 0, 1), image_size, image_size, v["color"])
         sub_root["hh_image_" .. i]:SetPosition(child_x, child_y, 1)
-        sub_root["hh_image_" .. i]["stone_image"] = HH_UTILS:HHCreateImageUi(sub_root["hh_image_" .. i], "images/hh_icon/hh_items.xml", "hh_effect_stone.tex", Vector3(0, 0, 1), image_size * 0.8, image_size * 0.8)
-        sub_root["hh_image_" .. i]["hh_client_text"] = HH_UTILS:HHCreateTextUi(sub_root["hh_image_" .. i], Vector3(0, 0, 1), tostring(v["small_name"]), nil, image_size / 2, true)
+        sub_root["hh_image_" .. i]["stone_image"] = HH_UTILS:HHCreateImageUi(sub_root["hh_image_" .. i], v.stone_style.atlas, v.stone_style.image .. ".tex", Vector3(0, 0, 1), image_size * 0.8, image_size * 0.8)
+        sub_root["hh_image_" .. i]["hh_client_text"] = HH_UTILS:CreateStoneLabel(sub_root["hh_image_" .. i], v["small_name"], image_size)
 
         --来源
         local from_str = v["can_add"]
