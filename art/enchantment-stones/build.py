@@ -22,6 +22,11 @@ BUILD = "hh_enchantment_stones"
 SOURCE = Path(__file__).resolve().parent
 MOD = SOURCE.parents[1]
 CELL = 128
+SHAPES = ("hook", "crosscut", "shear", "veiled-core")
+TIERS = ("common", "rare", "set")
+PALETTE = {"amber": "#FFBB27", "frost": "#64C6FA", "jade": "#69CA89",
+           "ember": "#F47358", "violet": "#BD8AEF"}
+CATALOG = "hh_stone_catalog"
 
 
 def compile_atlas(tools, staging, atlas, atlas_xml, name, destination):
@@ -35,14 +40,15 @@ def compile_atlas(tools, staging, atlas, atlas_xml, name, destination):
     shutil.copyfile(staging / (name + ".tex"), destination / (name + ".tex"))
 
 
-def recolor(tier, color):
+def recolor(tier, color, shape=None):
     if not re.fullmatch(r"#[0-9a-fA-F]{6}", color):
         raise ValueError("Use a six-digit hex color, for example #659FE8.")
-    sheet = Image.open(SOURCE / "stones.png")
-    mask = Image.open(SOURCE / "rune-mask.png")
+    directory = SOURCE / "families" / shape if shape else SOURCE
+    sheet = Image.open(directory / "stones.png")
+    mask = Image.open(directory / "rune-mask.png")
     if mask.size != sheet.size:
         raise ValueError("rune-mask.png must match the source strip.")
-    i = ("common", "rare", "set").index(tier)
+    i = TIERS.index(tier)
     box = (i * sheet.height, 0, (i + 1) * sheet.height, sheet.height)
     stone = sheet.crop(box)
     rune = ImageOps.colorize(ImageOps.grayscale(stone), black="#191619",
@@ -50,6 +56,28 @@ def recolor(tier, color):
     result = Image.composite(rune, stone.convert("RGB"), mask.crop(box))
     result.putalpha(stone.getchannel("A"))
     return result
+
+
+def build_catalog(tools, staging):
+    # Eight columns and eight rows keep all 60 tiles in one power-of-two atlas.
+    grid = 8
+    atlas = Image.new("RGBA", (grid * CELL, grid * CELL))
+    xml = ET.Element("Atlas")
+    ET.SubElement(xml, "Texture", filename=CATALOG + ".tex")
+    elements = ET.SubElement(xml, "Elements")
+    for shape in SHAPES:
+        for tier in TIERS:
+            for theme, color in PALETTE.items():
+                row, col = divmod(len(elements), grid)
+                if row >= grid:
+                    raise ValueError("Stone catalog exceeds its atlas size.")
+                image = recolor(tier, color, shape).resize((CELL, CELL), Image.Resampling.LANCZOS)
+                atlas.paste(image, (col * CELL, row * CELL))
+                name = f"hh_stone_{shape.replace('-', '_')}_{tier}_{theme}.tex"
+                ET.SubElement(elements, "Element", name=name, u1=str(col / grid),
+                              u2=str((col + 1) / grid), v1=str(1 - (row + 1) / grid),
+                              v2=str(1 - row / grid))
+    compile_atlas(tools, staging, atlas, xml, CATALOG, MOD / "images/hh_icon")
 
 
 def build_mod_icon(tools, staging, icon, name, mod_dir):
@@ -110,11 +138,15 @@ if __name__ == "__main__":
     parser.add_argument("mod_tools", type=Path)
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--icon", type=Path, help="A transparent PNG for another mod")
-    source.add_argument("--tier", choices=("common", "rare", "set"), help="Recolor a built-in stamp")
+    source.add_argument("--tier", choices=TIERS, help="Recolor a built-in stamp")
+    source.add_argument("--catalog", action="store_true", help="Build the bundled visual catalog")
+    parser.add_argument("--shape", choices=SHAPES, help="Use this stone family with --tier")
     parser.add_argument("--color", help="Rune color, for example #659FE8")
     parser.add_argument("--name", help="Unique output texture name")
     parser.add_argument("--mod-dir", type=Path, help="Destination DST mod")
     args = parser.parse_args()
+    if args.shape and not args.tier:
+        parser.error("--shape requires --tier")
     if bool(args.icon or args.tier) != bool(args.mod_dir):
         parser.error("--icon or --tier requires --mod-dir")
     if bool(args.tier) != bool(args.color) or (args.tier and not args.name):
@@ -124,10 +156,12 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as tmp:
         if args.mod_dir:
             if args.tier:
-                icon = recolor(args.tier, args.color)
+                icon = recolor(args.tier, args.color, args.shape)
             else:
                 with Image.open(args.icon) as source_image:
                     icon = source_image.convert("RGBA")
             build_mod_icon(args.mod_tools.resolve(), Path(tmp), icon, args.name or args.icon.stem, args.mod_dir)
+        elif args.catalog:
+            build_catalog(args.mod_tools.resolve(), Path(tmp))
         else:
             build(args.mod_tools.resolve(), Path(tmp))

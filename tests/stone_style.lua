@@ -21,6 +21,33 @@ t.test("external icon and optional ground symbol are validated as pairs", functi
     assert(style.image == "mod_frost" and style.symbol == "crystal")
 end)
 
+t.test("catalog styles resolve every combination to a shipped atlas element", function()
+    local atlas = assert(io.open("images/hh_icon/hh_stone_catalog.xml", "rb"))
+    local xml = atlas:read("*a")
+    atlas:close()
+    local seen = {}
+    for _, shape in ipairs({"hook","crosscut","shear","veiled-core"}) do
+        for _, tier in ipairs({"common","rare","set"}) do
+            for _, color in ipairs({"amber","frost","jade","ember","violet"}) do
+                local style = assert(styles.Parse({shape=shape, tier=tier, color=color}))
+                assert(style.atlas == "images/hh_icon/hh_stone_catalog.xml")
+                assert(not seen[style.image] and xml:find('name="' .. style.image .. '.tex"', 1, true))
+                seen[style.image] = true
+            end
+        end
+    end
+    for _, effect in ipairs({{can_add=true}, {can_add=false}, {is_suit=true}}) do
+        local style = styles.Parse({shape="hook"}, effect)
+        local tier = effect.is_suit and "set" or (effect.can_add and "common" or "rare")
+        assert(style.image == "hh_stone_hook_" .. tier .. "_amber")
+    end
+    for _, spec in ipairs({{shape="unknown"}, {shape="hook", color="unknown"},
+            {shape="hook", tier="unknown"}, {shape="hook", atlas="custom.xml"}}) do
+        local style, err = styles.Parse(spec)
+        assert(not style and err)
+    end
+end)
+
 t.test("classic appearance uses the custom symbol and leaves selected skins intact", function()
     local inv = { ChangeImageName = function(self, name) self.name = name end }
     local symbol
@@ -39,6 +66,13 @@ t.test("classic appearance uses the custom symbol and leaves selected skins inta
     item.g_item_skin = "hh_effect_stone"
     styles.Apply(item, nil)
     assert(inv.name == "hh_effect_stone" and inv.atlasname == styles.atlas)
+    local resolve = resolvefilepath
+    resolvefilepath = function(path) return "resolved/" .. path end
+    local catalog = assert(styles.Parse({shape="shear", color="frost"}, {can_add=false}))
+    styles.Apply(item, {stone_style=catalog})
+    resolvefilepath = resolve
+    assert(inv.atlasname == catalog.atlas and inv.name == "hh_stone_shear_rare_frost")
+    assert(symbol == "resolved/" .. catalog.atlas .. "/" .. inv.name .. ".tex")
 end)
 
 return t.count

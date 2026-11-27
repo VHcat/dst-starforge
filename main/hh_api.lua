@@ -487,7 +487,7 @@ local function AddSpecialEquipEffectFn(effect_id, data)
         return
     end
     local effect_name = data["name"] or "词条前缀"
-    local style, style_error = StoneStyle.Parse(data.stone_style)
+    local style, style_error = StoneStyle.Parse(data.stone_style, data)
     if style_error then
         print(effect_id .. ": " .. style_error)
         return false, style_error

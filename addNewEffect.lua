@@ -5,7 +5,8 @@ local example_effect = {
     name = "词条名字", --必填
     client_text = "新\n词条", --这边是物品栏图标上的文字 一般三个字即可  必填
     --stone_style = "rare", --可选：common / rare / set，或 {atlas="images/inventoryimages/mymod_seal.xml", image="mymod_seal"}
-    --自定义符印换色、图集制作与注册见 art/enchantment-stones/README.md
+    --也可组合造型和色相：stone_style = { shape="shear", color="frost" }，省略 tier 时跟随词条品质。
+    --完整造型、品质、配色与图集制作见 art/enchantment-stones/README.md
     desc = "词条描述", -- 必填
     check_desc = "无", --扩展描述-可自定义显示(例如描述词条前置条件) 必填
     --ui_from_desc = "附魔石来源", --扩展描述-用于帮助里面展示附魔石来源 非必填

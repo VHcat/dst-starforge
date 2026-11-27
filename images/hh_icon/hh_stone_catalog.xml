@@ -1,0 +1,65 @@
+<Atlas>
+  <Texture filename="hh_stone_catalog.tex" />
+  <Elements>
+    <Element name="hh_stone_hook_common_amber.tex" u1="0.0" u2="0.125" v1="0.875" v2="1.0" />
+    <Element name="hh_stone_hook_common_frost.tex" u1="0.125" u2="0.25" v1="0.875" v2="1.0" />
+    <Element name="hh_stone_hook_common_jade.tex" u1="0.25" u2="0.375" v1="0.875" v2="1.0" />
+    <Element name="hh_stone_hook_common_ember.tex" u1="0.375" u2="0.5" v1="0.875" v2="1.0" />
+    <Element name="hh_stone_hook_common_violet.tex" u1="0.5" u2="0.625" v1="0.875" v2="1.0" />
+    <Element name="hh_stone_hook_rare_amber.tex" u1="0.625" u2="0.75" v1="0.875" v2="1.0" />
+    <Element name="hh_stone_hook_rare_frost.tex" u1="0.75" u2="0.875" v1="0.875" v2="1.0" />
+    <Element name="hh_stone_hook_rare_jade.tex" u1="0.875" u2="1.0" v1="0.875" v2="1.0" />
+    <Element name="hh_stone_hook_rare_ember.tex" u1="0.0" u2="0.125" v1="0.75" v2="0.875" />
+    <Element name="hh_stone_hook_rare_violet.tex" u1="0.125" u2="0.25" v1="0.75" v2="0.875" />
+    <Element name="hh_stone_hook_set_amber.tex" u1="0.25" u2="0.375" v1="0.75" v2="0.875" />
+    <Element name="hh_stone_hook_set_frost.tex" u1="0.375" u2="0.5" v1="0.75" v2="0.875" />
+    <Element name="hh_stone_hook_set_jade.tex" u1="0.5" u2="0.625" v1="0.75" v2="0.875" />
+    <Element name="hh_stone_hook_set_ember.tex" u1="0.625" u2="0.75" v1="0.75" v2="0.875" />
+    <Element name="hh_stone_hook_set_violet.tex" u1="0.75" u2="0.875" v1="0.75" v2="0.875" />
+    <Element name="hh_stone_crosscut_common_amber.tex" u1="0.875" u2="1.0" v1="0.75" v2="0.875" />
+    <Element name="hh_stone_crosscut_common_frost.tex" u1="0.0" u2="0.125" v1="0.625" v2="0.75" />
+    <Element name="hh_stone_crosscut_common_jade.tex" u1="0.125" u2="0.25" v1="0.625" v2="0.75" />
+    <Element name="hh_stone_crosscut_common_ember.tex" u1="0.25" u2="0.375" v1="0.625" v2="0.75" />
+    <Element name="hh_stone_crosscut_common_violet.tex" u1="0.375" u2="0.5" v1="0.625" v2="0.75" />
+    <Element name="hh_stone_crosscut_rare_amber.tex" u1="0.5" u2="0.625" v1="0.625" v2="0.75" />
+    <Element name="hh_stone_crosscut_rare_frost.tex" u1="0.625" u2="0.75" v1="0.625" v2="0.75" />
+    <Element name="hh_stone_crosscut_rare_jade.tex" u1="0.75" u2="0.875" v1="0.625" v2="0.75" />
+    <Element name="hh_stone_crosscut_rare_ember.tex" u1="0.875" u2="1.0" v1="0.625" v2="0.75" />
+    <Element name="hh_stone_crosscut_rare_violet.tex" u1="0.0" u2="0.125" v1="0.5" v2="0.625" />
+    <Element name="hh_stone_crosscut_set_amber.tex" u1="0.125" u2="0.25" v1="0.5" v2="0.625" />
+    <Element name="hh_stone_crosscut_set_frost.tex" u1="0.25" u2="0.375" v1="0.5" v2="0.625" />
+    <Element name="hh_stone_crosscut_set_jade.tex" u1="0.375" u2="0.5" v1="0.5" v2="0.625" />
+    <Element name="hh_stone_crosscut_set_ember.tex" u1="0.5" u2="0.625" v1="0.5" v2="0.625" />
+    <Element name="hh_stone_crosscut_set_violet.tex" u1="0.625" u2="0.75" v1="0.5" v2="0.625" />
+    <Element name="hh_stone_shear_common_amber.tex" u1="0.75" u2="0.875" v1="0.5" v2="0.625" />
+    <Element name="hh_stone_shear_common_frost.tex" u1="0.875" u2="1.0" v1="0.5" v2="0.625" />
+    <Element name="hh_stone_shear_common_jade.tex" u1="0.0" u2="0.125" v1="0.375" v2="0.5" />
+    <Element name="hh_stone_shear_common_ember.tex" u1="0.125" u2="0.25" v1="0.375" v2="0.5" />
+    <Element name="hh_stone_shear_common_violet.tex" u1="0.25" u2="0.375" v1="0.375" v2="0.5" />
+    <Element name="hh_stone_shear_rare_amber.tex" u1="0.375" u2="0.5" v1="0.375" v2="0.5" />
+    <Element name="hh_stone_shear_rare_frost.tex" u1="0.5" u2="0.625" v1="0.375" v2="0.5" />
+    <Element name="hh_stone_shear_rare_jade.tex" u1="0.625" u2="0.75" v1="0.375" v2="0.5" />
+    <Element name="hh_stone_shear_rare_ember.tex" u1="0.75" u2="0.875" v1="0.375" v2="0.5" />
+    <Element name="hh_stone_shear_rare_violet.tex" u1="0.875" u2="1.0" v1="0.375" v2="0.5" />
+    <Element name="hh_stone_shear_set_amber.tex" u1="0.0" u2="0.125" v1="0.25" v2="0.375" />
+    <Element name="hh_stone_shear_set_frost.tex" u1="0.125" u2="0.25" v1="0.25" v2="0.375" />
+    <Element name="hh_stone_shear_set_jade.tex" u1="0.25" u2="0.375" v1="0.25" v2="0.375" />
+    <Element name="hh_stone_shear_set_ember.tex" u1="0.375" u2="0.5" v1="0.25" v2="0.375" />
+    <Element name="hh_stone_shear_set_violet.tex" u1="0.5" u2="0.625" v1="0.25" v2="0.375" />
+    <Element name="hh_stone_veiled_core_common_amber.tex" u1="0.625" u2="0.75" v1="0.25" v2="0.375" />
+    <Element name="hh_stone_veiled_core_common_frost.tex" u1="0.75" u2="0.875" v1="0.25" v2="0.375" />
+    <Element name="hh_stone_veiled_core_common_jade.tex" u1="0.875" u2="1.0" v1="0.25" v2="0.375" />
+    <Element name="hh_stone_veiled_core_common_ember.tex" u1="0.0" u2="0.125" v1="0.125" v2="0.25" />
+    <Element name="hh_stone_veiled_core_common_violet.tex" u1="0.125" u2="0.25" v1="0.125" v2="0.25" />
+    <Element name="hh_stone_veiled_core_rare_amber.tex" u1="0.25" u2="0.375" v1="0.125" v2="0.25" />
+    <Element name="hh_stone_veiled_core_rare_frost.tex" u1="0.375" u2="0.5" v1="0.125" v2="0.25" />
+    <Element name="hh_stone_veiled_core_rare_jade.tex" u1="0.5" u2="0.625" v1="0.125" v2="0.25" />
+    <Element name="hh_stone_veiled_core_rare_ember.tex" u1="0.625" u2="0.75" v1="0.125" v2="0.25" />
+    <Element name="hh_stone_veiled_core_rare_violet.tex" u1="0.75" u2="0.875" v1="0.125" v2="0.25" />
+    <Element name="hh_stone_veiled_core_set_amber.tex" u1="0.875" u2="1.0" v1="0.125" v2="0.25" />
+    <Element name="hh_stone_veiled_core_set_frost.tex" u1="0.0" u2="0.125" v1="0.0" v2="0.125" />
+    <Element name="hh_stone_veiled_core_set_jade.tex" u1="0.125" u2="0.25" v1="0.0" v2="0.125" />
+    <Element name="hh_stone_veiled_core_set_ember.tex" u1="0.25" u2="0.375" v1="0.0" v2="0.125" />
+    <Element name="hh_stone_veiled_core_set_violet.tex" u1="0.375" u2="0.5" v1="0.0" v2="0.125" />
+  </Elements>
+</Atlas>
