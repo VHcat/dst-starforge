@@ -10,8 +10,10 @@ M.presets = {
     set = builtin("hh_effect_stone_set"),
 }
 
-local catalog_shapes = { hook=true, crosscut=true, shear=true, ["veiled-core"]=true }
-local catalog_colors = { amber=true, frost=true, jade=true, ember=true, violet=true }
+local catalog_shapes = { hook=true, crosscut=true, shear=true, ["veiled-core"]=true,
+    echo=true, keystone=true, tide=true }
+local catalog_colors = { amber=true, frost=true, jade=true, ember=true, violet=true,
+    rose=true, pearl=true, lime=true }
 local function effect_tier(effect)
     if effect and effect.is_suit then return "set" end
     if effect and not effect.can_add then return "rare" end

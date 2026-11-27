@@ -22,10 +22,11 @@ BUILD = "hh_enchantment_stones"
 SOURCE = Path(__file__).resolve().parent
 MOD = SOURCE.parents[1]
 CELL = 128
-SHAPES = ("hook", "crosscut", "shear", "veiled-core")
+SHAPES = ("hook", "crosscut", "shear", "veiled-core", "echo", "keystone", "tide")
 TIERS = ("common", "rare", "set")
 PALETTE = {"amber": "#FFBB27", "frost": "#64C6FA", "jade": "#69CA89",
-           "ember": "#F47358", "violet": "#BD8AEF"}
+           "ember": "#F47358", "violet": "#BD8AEF", "rose": "#EE73AC",
+           "pearl": "#CCD4DB", "lime": "#B6DC53"}
 CATALOG = "hh_stone_catalog"
 
 
@@ -59,8 +60,10 @@ def recolor(tier, color, shape=None):
 
 
 def build_catalog(tools, staging):
-    # Eight columns and eight rows keep all 60 tiles in one power-of-two atlas.
-    grid = 8
+    count = len(SHAPES) * len(TIERS) * len(PALETTE)
+    grid = 1
+    while grid * grid < count:
+        grid *= 2
     atlas = Image.new("RGBA", (grid * CELL, grid * CELL))
     xml = ET.Element("Atlas")
     ET.SubElement(xml, "Texture", filename=CATALOG + ".tex")
@@ -69,8 +72,6 @@ def build_catalog(tools, staging):
         for tier in TIERS:
             for theme, color in PALETTE.items():
                 row, col = divmod(len(elements), grid)
-                if row >= grid:
-                    raise ValueError("Stone catalog exceeds its atlas size.")
                 image = recolor(tier, color, shape).resize((CELL, CELL), Image.Resampling.LANCZOS)
                 atlas.paste(image, (col * CELL, row * CELL))
                 name = f"hh_stone_{shape.replace('-', '_')}_{tier}_{theme}.tex"

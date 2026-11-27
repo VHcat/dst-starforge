@@ -26,9 +26,9 @@ t.test("catalog styles resolve every combination to a shipped atlas element", fu
     local xml = atlas:read("*a")
     atlas:close()
     local seen = {}
-    for _, shape in ipairs({"hook","crosscut","shear","veiled-core"}) do
+    for _, shape in ipairs({"hook","crosscut","shear","veiled-core","echo","keystone","tide"}) do
         for _, tier in ipairs({"common","rare","set"}) do
-            for _, color in ipairs({"amber","frost","jade","ember","violet"}) do
+            for _, color in ipairs({"amber","frost","jade","ember","violet","rose","pearl","lime"}) do
                 local style = assert(styles.Parse({shape=shape, tier=tier, color=color}))
                 assert(style.atlas == "images/hh_icon/hh_stone_catalog.xml")
                 assert(not seen[style.image] and xml:find('name="' .. style.image .. '.tex"', 1, true))

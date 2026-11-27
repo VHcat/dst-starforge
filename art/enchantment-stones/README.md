@@ -20,10 +20,15 @@ stone_style = { shape = "shear", tier = "rare", color = "frost" },
 | `crosscut` 交刻 | 两段刻痕交错，从石桥下穿过 |
 | `shear` 错层 | 一道断层把同一刻印分成两段 |
 | `veiled-core` 藏芯 | 石壳遮住芯部，光从窄缝透出 |
+| `echo` 回涡 | 两侧石肩内扣，中间凹口呼应内旋的刻印 |
+| `keystone` 楔印 | 石肩一高一低，三道光槽向下汇在楔尖 |
+| `tide` 叠潮 | 前高后低的两层石脊叠在一起，石面有两道潮纹 |
 
-同一石形有三种刻印状态。普通 `common` 用短浅刻，极品 `rare` 用完整亮刻，套装 `set` 用裂隙与连光呼应成套关系。套装在这里表示套装身份。略去 `tier` 时按词条的 `is_suit`、`can_add` 选择。颜色默认琥珀金 `amber`，还可选霜蓝 `frost`、翡翠绿 `jade`、余烬红 `ember`、暮紫 `violet`。颜色供作者标识附魔主题，外观字段只影响显示。
+同一石形有三种刻印状态。普通 `common` 用短浅刻，极品 `rare` 用完整亮刻，套装 `set` 用裂隙与连光呼应成套关系。略去 `tier` 时按词条的 `is_suit`、`can_add` 选择。
 
-四种石形 × 三种刻印 × 五种色相共 60 个内置组合。选择内置组合无需自行打包图片。预览见 [外观总览](catalog-preview.png)。
+颜色默认琥珀金 `amber`，还可选霜蓝 `frost`、翡翠绿 `jade`、余烬红 `ember`、暮紫 `violet`、蔷薇粉 `rose`、月白 `pearl` 和青柠 `lime`。颜色供作者标识附魔主题，外观字段只影响显示。
+
+七种石形 × 三种刻印 × 八种色相共 168 个内置组合。选择内置组合无需自行打包图片。预览见 [外观总览](catalog-preview.png)。
 
 ## 用一个色号制作自己的刻印
 
@@ -33,9 +38,9 @@ stone_style = { shape = "shear", tier = "rare", color = "frost" },
 python build.py "D:/Steam/steamapps/common/Don't Starve Mod Tools/mod_tools" --tier rare --color "#659FE8" --name mymod_frostseal --mod-dir "D:/my-mod"
 ```
 
-上面的命令可增加 `--shape shear` 选择新石形。每种石形在 `families/<shape>/` 有一条三格底图和同尺寸的符印遮罩。维护者更新这些源图后，运行 `python build.py "<mod_tools>" --catalog` 重建 60 格外观图集。
+上面的命令可增加 `--shape shear` 选择石形。每种石形在 `families/<shape>/` 有一条三格底图和同尺寸的符印遮罩。维护者更新源图后，运行 `python build.py "<mod_tools>" --catalog` 重建图集。
 
-`--tier` 选择石形，`--color` 接受六位十六进制颜色。工具使用独立的 `rune-mask.png` 给符印上色，保留石壳、墨线和透明边缘。输出为目标模组的 `images/inventoryimages/mymod_frostseal.xml` 和同名 `.tex`。为纹理名和词条 ID 加上自己的模组前缀。
+`--tier` 选择刻印状态，`--color` 接受六位十六进制颜色。工具使用独立的 `rune-mask.png` 给符印上色，保留石壳、墨线和透明边缘。输出为目标模组的 `images/inventoryimages/mymod_frostseal.xml` 和同名 `.tex`。为纹理名和词条 ID 加上自己的模组前缀。
 
 已有自绘透明 PNG 时，使用 `--icon mymod_frostseal.png --mod-dir "D:/my-mod"` 代替品质、颜色和名称参数。已经有 DST 图集的作者可直接使用下面的注册方式。
 
